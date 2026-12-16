@@ -5,12 +5,7 @@ vim.lsp.config("*", {
 })
 
 vim.lsp.config("lua_ls", {
-	settings = {
-		Lua = {
-			diagnostics = { globals = { "vim" } },
-			telemetry = { enable = false },
-		},
-	},
+	settings = { Lua = { telemetry = { enable = false } } },
 })
 
 require("mason-lspconfig").setup({

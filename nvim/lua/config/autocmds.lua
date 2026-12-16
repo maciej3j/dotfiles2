@@ -18,19 +18,3 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.opt_local.spell = true
 	end,
 })
-
-vim.api.nvim_create_autocmd("FileType", {
-	group = augroup,
-	pattern = "rust",
-	command = "setlocal colorcolumn=100",
-})
-
--- Automatyczny zapis po utracie ostrości okna
-vim.api.nvim_create_autocmd("FocusLost", {
-	group = augroup,
-	callback = function()
-		if vim.bo.buftype == "" and vim.bo.modifiable and vim.bo.modified and vim.fn.expand("%") ~= "" then
-			vim.cmd("silent! write")
-		end
-	end,
-})
