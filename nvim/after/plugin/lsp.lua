@@ -22,7 +22,7 @@ vim.lsp.enable({
 	"ty",
 	"docker_language_server",
 	"taplo",
-	"marksman",
+	"markdown_oxide",
 	"yamlls",
 	"html",
 	"cssls",

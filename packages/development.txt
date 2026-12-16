@@ -21,4 +21,4 @@ typescript
 typescript-language-server
 yaml-language-server
 taplo-cli
-marksman
+markdown-oxide
