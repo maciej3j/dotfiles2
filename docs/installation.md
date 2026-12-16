@@ -10,7 +10,6 @@
 6. [Pakiety AUR](#pakiety-aur)
 7. [Sterowniki GPU](#sterowniki-gpu)
 8. [Usługi systemowe](#usługi-systemowe)
-9. [Chezmoi — wdrożenie dotfiles](#chezmoi--wdrożenie-dotfiles)
 10. [Laptopy](#laptopy)
 11. [Weryfikacja](#weryfikacja)
 
@@ -20,7 +19,6 @@
 - Konto użytkownika z sudo (instalator odmawia uruchomienia jako root).
 - Połączenie z internetem.
 - `pacman` w systemie.
-- `git` (Chezmoi sama korzysta z git przy klonowaniu źródła).
 
 ## archinstall
 
@@ -47,7 +45,7 @@ Kolejność działań:
 5. Wykrycie GPU i instalacja sterowników.
 6. Usługi (NetworkManager, bluetooth, PipeWire, portale, SDDM...).
 7. Konfiguracja laptopa (jeśli wykryto baterię).
-8. Wdrożenie dotfiles przez Chezmoi.
+8. Wdrożenie dotfiles (symlinki).
 9. Weryfikacja instalacji (logika z `install/verify.sh`).
 
 Instalator jest **idempotentny** — ponowne uruchomienie nie niszczy konfiguracji.
@@ -59,7 +57,7 @@ install/
 ├── lib/common.sh                   # log, sudo wrapper, pomocnicze sprawdziany
 ├── packages.sh                     # pacman z packages/*.txt + oh-my-zsh, chsh, rustup
 ├── aur.sh                          # bootstrap yay + packages/aur.txt
-├── dotfiles.sh                     # chezmoi init/apply/update
+├── dotfiles.sh                     # symlinki dotfiles
 ├── services.sh                     # usługi systemowe/user + SDDM + portale + polkit
 ├── laptop.sh                       # moduł laptopa (PPD/TLP, brightnessctl, upower)
 ├── verify.sh                       # raport końcowy
@@ -97,26 +95,11 @@ Pakiety dostępne w oficjalnych repozytoriach są **pomijane** (nie instaluje si
 - PipeWire / pipewire-pulse / WirePlumber — usługi **user** (`systemctl --user`), bez sudo.
 - UPower / UDisks2 / portale — D-Bus activated, nie wymagają `systemctl enable`.
 
-Kolizja agentów polkit: w sesji działa wyłącznie `hyprpolkitagent` uruchamiany z `dot_config/hypr/hyprland.lua`. Instalator zwarca uwagę, gdy wykryje drugiego agenta (np. polkit-gnome).
+Kolizja agentów polkit: w sesji działa wyłącznie `hyprpolkitagent` uruchamiany z `hypr/hyprland.lua`. Instalator zwarca uwagę, gdy wykryje drugiego agenta (np. polkit-gnome).
 
-## Chezmoi — wdrożenie dotfiles
+## Wdrożenie dotfiles
 
-`install/dotfiles.sh`:
-
-1. Sprawdza obecność chezmoi.
-2. Jeśli `~/.local/share/chezmoi` istnieje i wskazuje repo maciej3j/dotfiles2 → `chezmoi update`.
-3. Jeśli wskazuje inne repo → pytanie, czy zaaplikować z bieżącego clone'a.
-4. W przeciwnym wypadku `chezmoi init --apply` z URL repo (network), z fallbackiem na lokalny checkout.
-5. `chezmoi apply --interactive --source <repo>` — pytania tylko przy realnych różnicach, świeży system przechodzi bez zapytań (nadpisuje jedynie pliki już wdrożone).
-6. Zwraca raport zmian.
-
-Przykład ręcznej kontroli:
-
-```bash
-chezmoi diff                            # co zmieniłoby się
-chezmoi status                          # stany wdrozienia
-chezmoi managed                         # lista zarządzanych plików
-```
+`install/dotfiles.sh` tworzy symlinki z folderów repo (`nvim/`, `foot/`, `helix/`, `hypr/`, `waybar/`, `lazygit/`, `git/`, `zsh/`, `omp/`, `bin/`, `wallpapers/`) do `~/.config`, `~/.local/bin`, `~/.local/share` itd. Istniejące pliki, które nie są naszymi symlinkami, są przenoszone do `*.bak.<timestamp>`. Lista linków: funkcja `dotfile_links`.
 
 ## Laptopy
 

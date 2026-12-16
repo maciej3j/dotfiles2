@@ -1,5 +1,5 @@
 # Hyprland session (official repos)
-# Required by dot_config/hypr/hyprland.lua, hypridle/hyprlock/hyprpaper, waybar, scripts
+# Required by hypr/hyprland.lua, hypridle/hyprlock/hyprpaper, waybar, scripts
 hyprland
 waybar
 hyprlock
@@ -7,7 +7,6 @@ hypridle
 hyprpaper
 hyprpolkitagent
 polkit
-uwsm
 xorg-xwayland
 xdg-desktop-portal
 xdg-desktop-portal-hyprland
@@ -18,7 +17,6 @@ qt6-multimedia-ffmpeg
 
 # Launcher / notifications / lock / idle (as used by the config)
 fuzzel
-mako
 
 # Session utilities referenced in keybinds and scripts
 grim

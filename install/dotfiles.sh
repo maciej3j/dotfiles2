@@ -1,86 +1,57 @@
 #!/usr/bin/env bash
-# install/dotfiles.sh - deploy dotfiles with chezmoi. Never copies dot_*
-# files manually; all deployment goes through chezmoi.
+# install/dotfiles.sh - deploy dotfiles by symlinking repo folders into $HOME.
+# Existing files that are not our symlinks are moved to *.bak.<timestamp>.
 
-require_chezmoi() {
+# "source (relative to repo root)|target"
+dotfile_links() {
+    cat <<LIST
+nvim|$HOME/.config/nvim
+foot|$HOME/.config/foot
+helix|$HOME/.config/helix
+hypr|$HOME/.config/hypr
+waybar|$HOME/.config/waybar
+lazygit|$HOME/.config/lazygit
+git|$HOME/.config/git
+zsh|$HOME/.config/zsh
+zsh/.zshenv|$HOME/.zshenv
+omp/config.yml|$HOME/.omp/agent/config.yml
+wallpapers|$HOME/.local/share/wallpapers
+LIST
+    local f
+    for f in "$DOTFILES_ROOT"/bin/*; do
+        [[ -f $f ]] && printf 'bin/%s|%s\n' "${f##*/}" "$HOME/.local/bin/${f##*/}"
+    done
+}
+
+_link_one() {
+    local src="$DOTFILES_ROOT/$1" dst="$2"
+    if [[ -L $dst && $(readlink -f "$dst") == "$(readlink -f "$src")" ]]; then
+        return 0
+    fi
     if ((DRY_RUN)); then
-        log "[dry-run] chezmoi check"
+        log "[dry-run] ln -s $src $dst"
         return 0
     fi
-    have chezmoi || true
-    if ! have chezmoi; then
-        fatal "chezmoi is not installed. Did install.sh run install_package_group base first?"
+    mkdir -p "$(dirname "$dst")"
+    if [[ -e $dst || -L $dst ]]; then
+        local bak="$dst.bak.$(date +%Y%m%d%H%M%S)"
+        warn "Backing up $dst -> $bak"
+        mv "$dst" "$bak"
     fi
-    ok "chezmoi available: $(command -v chezmoi)"
+    ln -s "$src" "$dst"
+    ok "linked $dst"
 }
 
-chezmoi_source_dir() {
-    printf '%s\n' "${XDG_DATA_HOME:-$HOME/.local/share}/chezmoi"
-}
-
-# Applies dotfiles from the CURRENT checkout (no network needed).
-_chezmoi_apply_local() {
-    ((DRY_RUN)) && { log "[dry-run] chezmoi apply --source $DOTFILES_ROOT"; return 0; }
-    if [[ -t 0 ]] && ! ((SUPPRESS_PROMPTS)); then
-        chezmoi apply --interactive --source "$DOTFILES_ROOT"
-    else
-        chezmoi apply --source "$DOTFILES_ROOT"
-    fi
-}
-
-# Deploy from the local checkout only; does not need network or sudo.
 deploy_dotfiles_local() {
-    require_chezmoi
-    step "Deploying dotfiles via chezmoi (local checkout)"
-    if _chezmoi_apply_local; then
-        ok "dotfiles deployed."
-        return 0
-    fi
-    err "chezmoi apply failed - dotfiles were NOT fully deployed."
-    return 1
+    step "Deploying dotfiles (symlinks from $DOTFILES_ROOT)"
+    local line
+    while IFS= read -r line; do
+        _link_one "${line%%|*}" "${line#*|}" || return 1
+    done < <(dotfile_links)
+    ok "dotfiles deployed."
 }
 
-# Full deploy (fresh install path): wire up ~/.local/share/chezmoi, then apply.
+# Fresh-install path: the repo is already checked out, so just link it.
 deploy_dotfiles() {
-    require_chezmoi
-
-    local source_dir
-    source_dir="$(chezmoi_source_dir)"
-    step "Deploying dotfiles via chezmoi"
-
-    if [[ -d $source_dir/.git ]]; then
-        local origin
-        origin="$(git -C "$source_dir" remote get-url origin 2>/dev/null || printf '')"
-        if [[ $origin == *maciej3j/dotfiles2* ]]; then
-            ok "Existing chezmoi source matches this repository ($origin)."
-            if ((DRY_RUN)); then
-                log "[dry-run] chezmoi update"
-            elif ! chezmoi update; then
-                warn "chezmoi update failed; falling back to apply from the local checkout."
-            fi
-        else
-            warn "Existing chezmoi source points to a different repository: ${origin:-<unknown>}"
-            if confirm "Apply dotfiles from the current checkout ($DOTFILES_ROOT) instead?"; then
-                : # proceed to local apply below
-            else
-                log "Keeping existing chezmoi source. Deploy skipped."
-                return 0
-            fi
-        fi
-    else
-        # Fresh system: initialize chezmoi from the canonical repo URL.
-        if ((DRY_RUN)); then
-            log "[dry-run] chezmoi init --apply $REPO_URL_HTTPS"
-        elif ! chezmoi init --apply "$REPO_URL_HTTPS"; then
-            # Upstream clone may fail (offline, repo moved); fall back locally.
-            warn "chezmoi init from network failed; applying local checkout instead."
-        fi
-    fi
-
-    if _chezmoi_apply_local; then
-        ok "dotfiles deployed."
-        return 0
-    fi
-    err "chezmoi apply failed - dotfiles were NOT fully deployed."
-    return 1
+    deploy_dotfiles_local
 }

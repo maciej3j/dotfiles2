@@ -46,9 +46,9 @@ verify_service() {
 
 verify_commands() {
     step "Commands"
-    local -a critical=(hyprland hyprctl waybar foot fuzzel mako hyprlock hypridle hyprpaper
-        grim slurp wl-copy wl-paste cliphist brightnessctl playerctl uwsm wpctl
-        bluetui nmtui firefox thunar okular nvim git zsh tmux chezmoi zellij
+    local -a critical=(hyprland hyprctl waybar foot fuzzel hyprlock hypridle hyprpaper
+        grim slurp wl-copy wl-paste cliphist brightnessctl playerctl wpctl
+        bluetui nmtui firefox thunar okular nvim git zsh tmux zellij
         bat eza fzf rg fd jq htop yazi lazygit uv rustup go node npm python)
     local -a optional=(docker pulsemixer bluetuith gh wlctl opencode)
     local c
@@ -66,11 +66,9 @@ verify_configs() {
     verify_file "$HOME/.config/waybar/config.jsonc" 1
     verify_file "$HOME/.config/waybar/style.css" 1
     verify_file "$HOME/.config/foot/foot.ini" 1
-    verify_file "$HOME/.config/mako/config" 1
-    verify_file "$HOME/.config/uwsm/env" 0
-    verify_file "$HOME/.config/zsh/zshrc" 1
+    verify_file "$HOME/.config/zsh/.zshrc" 1
+    verify_file "$HOME/.config/git/config" 1
     verify_file "$HOME/.zshenv" 0
-    verify_file "$HOME/.gitconfig" 1
     verify_file "$HOME/.local/share/wallpapers/vesuvius.jpg" 1
     verify_file "$HOME/.local/bin/waybar-audio" 1
     verify_file "$HOME/.local/bin/waybar-bluetooth" 1
@@ -79,14 +77,6 @@ verify_configs() {
     verify_file "$HOME/.local/bin/waybar-power" 1
     verify_file "$HOME/.local/bin/waybar-power-profile" 1
 
-    # Chezmoi deployment sanity
-    if have chezmoi && chezmoi status 2>/dev/null | grep -q '^[AMD]' 2>/dev/null; then
-        verify_warn "chezmoi has unapplied changes (chezmoi status not clean)"
-    elif [[ -f "$HOME/.config/hypr/hyprland.lua" ]]; then
-        verify_ok "chezmoi apply looks complete"
-    else
-        verify_missing "chezmoi apply not complete"
-    fi
 }
 
 verify_fonts() {
@@ -98,7 +88,7 @@ verify_fonts() {
     if fc-list | grep -qi "JetBrainsMono Nerd"; then
         verify_ok "JetBrainsMono Nerd Font"
     else
-        verify_missing "JetBrainsMono Nerd Font (foot/mako/waybar icons depend on it)"
+        verify_missing "JetBrainsMono Nerd Font (foot/waybar icons depend on it)"
     fi
     fc-list | grep -qi "Noto Sans"           && verify_ok "Noto Sans"        || verify_warn "Noto Sans missing"
     fc-list | grep -qi "Noto Color Emoji"    && verify_ok "Noto Color Emoji" || verify_warn "Noto Color Emoji missing"
@@ -187,7 +177,7 @@ verify_hyprland_config() {
         verify_ok "hyprland.lua found (Lua config requires a Hyprland version with Lua support)"
         verify_ok "Keybinds cover: terminal, launcher, close, workspaces, screenshots, clipboard, lock, volume, brightness, powermenu"
     else
-        verify_missing "dot_config/hypr/hyprland.lua"
+        verify_missing "hypr/hyprland.lua"
     fi
 }
 
@@ -204,6 +194,6 @@ run_verify() {
         printf '[FAIL] some critical components are missing - see MISSING/FAIL above.\n'
         return 1
     fi
-    printf '[OK] installation looks complete. Reboot or log into "Hyprland (uwsm)".\n'
+    printf '[OK] installation looks complete. Reboot or log into "Hyprland".\n'
     return 0
 }

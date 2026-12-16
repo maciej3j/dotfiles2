@@ -18,7 +18,6 @@ sudo pacman -Syu --needed --noconfirm \
   bat \
   brightnessctl \
   bluetui \
-  chezmoi \
   cliphist \
   curl \
   docker \
@@ -43,7 +42,6 @@ sudo pacman -Syu --needed --noconfirm \
   lazygit \
   lm_sensors \
   libnotify \
-  mako \
   mesa \
   neovim \
   nodejs \
@@ -74,7 +72,6 @@ sudo pacman -Syu --needed --noconfirm \
   qt6-multimedia-ffmpeg \
   qt6-svg \
   qt6-virtualkeyboard \
-  uwsm \
   uv \
   waybar \
   wireplumber \
@@ -163,11 +160,10 @@ if ! gh auth status >/dev/null 2>&1; then
   gh auth login --git-protocol ssh
 fi
 
-source_dir="${XDG_DATA_HOME:-$HOME/.local/share}/chezmoi"
-if [[ -d "$source_dir/.git" ]]; then
-    git -C "$source_dir" remote set-url origin \
-        git@github.com:maciej3j/dotfiles2.git
-    chezmoi update
+dotfiles_dir="$HOME/src/dotfiles2"
+if [[ -d "$dotfiles_dir/.git" ]]; then
+  git -C "$dotfiles_dir" pull --ff-only
 else
-  chezmoi init --apply git@github.com:maciej3j/dotfiles2.git
+  git clone git@github.com:maciej3j/dotfiles2.git "$dotfiles_dir"
 fi
+"$dotfiles_dir/install.sh" --dots-only

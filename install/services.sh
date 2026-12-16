@@ -18,7 +18,7 @@ config_display_manager() {
             return 0
         fi
         if ! confirm "Install and enable SDDM as display manager (recommended on a fresh system)?"; then
-            log "Skipping SDDM. You can start Hyprland manually via 'uwsm start hyprland'."
+            log "Skipping SDDM. You can start Hyprland manually via 'Hyprland'."
             return 0
         fi
     fi
@@ -126,7 +126,7 @@ check_portals() {
 config_polkit() {
     step "Polkit agent"
     if pkg_installed hyprpolkitagent; then
-        ok "hyprpolkitagent installed; launched from the Hyprland session (dot_config/hypr/hyprland.lua)."
+        ok "hyprpolkitagent installed; launched from the Hyprland session (hypr/hyprland.lua)."
     else
         warn "hyprpolkitagent not installed - privilege prompts will not appear."
     fi

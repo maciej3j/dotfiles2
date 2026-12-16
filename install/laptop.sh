@@ -38,7 +38,7 @@ setup_laptop() {
         ok "TLP active. Note: waybar-power-profile uses powerprofilesctl and needs PPD."
     fi
 
-    ok "Battery status in waybar, brightness/multimedia keys are configured in dot_config/hypr/hyprland.lua."
+    ok "Battery status in waybar, brightness/multimedia keys are configured in hypr/hyprland.lua."
 }
 
 _enable_ppd() {

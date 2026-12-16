@@ -85,7 +85,7 @@ main() {
     fi
 
     log ""
-    log "Done. Log out and back in (or reboot) and pick the Hyprland (uwsm) session."
+    log "Done. Log out and back in (or reboot) and pick the Hyprland session."
     log "Full install log: $LOG_FILE"
 }
 

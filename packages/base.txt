@@ -11,7 +11,6 @@ fd
 fzf
 zsh
 tmux
-chezmoi
 man-db
 rsync
 pciutils

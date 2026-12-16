@@ -19,5 +19,5 @@ output_file="$repo_root/output.txt"
       printf '\n'
     fi
     printf '\n'
-  done < <(git -C "$repo_root" ls-files -z -- '.*' 'dot_*')
+  done < <(git -C "$repo_root" ls-files -z -- ':!:install' ':!:packages' ':!:docs' ':!:scripts' ':!:dotfiles2')
 } >"$output_file"

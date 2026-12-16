@@ -24,7 +24,7 @@ W sesji działa tylko `hyprpolkitagent` (startuje z `hyprland.lua`). Jeśli masz
 ## Hyprland / sesja
 
 **Po instalacji nie ma graficznej sesji**
-Zrestartuj system i wybierz w SDDM sesję **Hyprland (uwsm)**. Bez SDDM można wystartować ręcznie z TTY: `uwsm start hyprland` (plain `Hyprland` też zadziała, ale bez uWSM env).
+Zrestartuj system i wybierz w SDDM sesję **Hyprland**. Bez SDDM można wystartować ręcznie z TTY: `Hyprland`.
 
 **Konfiguracja Hyprland nie działa**
 Konfiguracja jest w Lua (`~/.config/hypr/hyprland.lua`) — wymaga Hyprlanda z obsługą Lua. Sprawdź `pacman -Qi hyprland` (aktualna wersja z oficjalnego repo). Musi istnieć `~/.config/hypr/hyprland.lua`.
@@ -47,7 +47,7 @@ Klawisze `XF86*` są zbindowane w `hyprland.lua` (wpctl/playerctl/brightnessctl)
 ## Waybar / zsh / nvim
 
 **Ikony w Waybar to pytajniki / kwadraty**
-Zainstalowane musi być `ttf-jetbrains-mono-nerd` (font z ikonami Nerd). Po instalacji: `fc-cache -f` i restart waybar. To samo dotyczy foot i mako.
+Zainstalowane musi być `ttf-jetbrains-mono-nerd` (font z ikonami Nerd). Po instalacji: `fc-cache -f` i restart waybar. To samo dotyczy foot.
 
 **`zsh: command not found: eza / bat / zellij / yazi`**
 Uruchom `./install.sh` ponownie — instalator jest idempotentny i doinstaluje brakujące pakiety.
@@ -62,19 +62,6 @@ To pakiet opcjonalny: `./install.sh --with-optional`, a następnie (instalator n
 sudo systemctl enable --now docker.socket
 sudo usermod -aG docker "$USER"   # wyloguj się, by grupa zadziałała
 ```
-
-## Chezmoi
-
-**`chezmoi diff` pokazuje zmiany, których nie chcę**
-Edytuj źródło: `chezmoi edit <plik>` (otwiera plik źródłowy w `~/.local/share/chezmoi`), albo wyklucz go w `~/.chezmoiignore`. Potraktuj `chezmoi apply --interactive` per-plik.
-
-**Chcę wrócić do stanu z repo**
-```bash
-chezmoi update
-```
-
-**Chcę trzymać własny forhover konfiguracji**
-Uruchom `chezmoi apply --interactive --source /ścieżka/Twojego/clone` — instalator tak samo robi `--dots-only`.
 
 ## Debug
 

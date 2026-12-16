@@ -1,6 +1,6 @@
 # dotfiles2
 
-Kompletny setup **Arch Linux + Hyprland** zarządzany przez Chezmoi. Wystarczy jedna komenda:
+Kompletny setup **Arch Linux + Hyprland** z konfiguracją w folderach per program (symlinki do `$HOME`). Wystarczy jedna komenda:
 
 ```bash
 git clone https://github.com/maciej3j/dotfiles2.git
@@ -10,11 +10,10 @@ cd dotfiles2
 
 ## Co dostajesz
 
-- **Hyprland** (konfiguracja w Lua: `dot_config/hypr/hyprland.lua`), hyprlock, hypridle, hyprpaper
+- **Hyprland** (konfiguracja w Lua: `hypr/hyprland.lua`), hyprlock, hypridle, hyprpaper
 - **Waybar** z modułami: workspaces, okno aktywne, CPU/temperatura, RAM, sieć, bluetooth, bateria, profil zasilania, zegar, tray
-- **foot** jako terminal, **fuzzel** jako launcher/dmenu, **mako** jako powiadomienia
-- **uWSM** do startu sesji + środowisko Wayland (`dot_config/uwsm/env`)
-- Chezmoi wdraża wszystkie dotfiles (nic nie jest kopiowane ręcznie)
+- **foot** jako terminal, **fuzzel** jako launcher/dmenu
+- `install/dotfiles.sh` linkuje foldery repo do `~/.config` itd. (istniejące pliki trafiają do `*.bak.<data>`)
 - Modularny instalator `install/`: pakiety, AUR, sterowniki GPU (AMD/Intel/NVIDIA), usługi, SDDM, laptopy, weryfikacja
 
 ## Wymagania
@@ -57,20 +56,15 @@ Pełny log trafia też do `~/.cache/dotfiles2-install.log`.
 
 ## Uruchomienie
 
-Po instalacji zaloguj się ponownie lub zrestartuj system i wybierz w SDDM sesję **Hyprland (uwsm)**.
+Po instalacji zaloguj się ponownie lub zrestartuj system i wybierz w SDDM sesję **Hyprland**.
 
 ## Aktualizacja konfiguracji
 
-```bash
-chezmoi update      # pobiera zmiany z repo i stosuje je
-chezmoi diff        # podpisuje co miałoby się zmienić
-```
-
-Aby stosować zmiany z lokalnego clone (np. własne testy):
+Pliki w `~/.config` są symlinkami do repo, więc wystarczy:
 
 ```bash
-cd ~/dotfiles2
-chezmoi apply --interactive --source .
+git pull
+./install.sh --dots-only   # tylko gdy doszedł nowy plik/folder do zlinkowania
 ```
 
 ## Obsługa GPU
