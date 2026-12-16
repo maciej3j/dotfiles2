@@ -26,6 +26,7 @@ vim.opt.updatetime = 200
 vim.opt.timeoutlen = 500
 vim.opt.iskeyword:append("-")
 vim.opt.mouse = "a"
+vim.opt.clipboard = "unnamedplus"
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 99
