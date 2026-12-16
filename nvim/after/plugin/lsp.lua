@@ -1,3 +1,5 @@
+-- Serwery LSP (zainstalowane w systemie): lua-language-server bash-language-server ruff ty docker-language-server taplo markdown-oxide yaml-language-server vscode-langservers-extracted typescript-language-server rust-analyzer
+
 vim.lsp.config("*", {
 	capabilities = require("blink.cmp").get_lsp_capabilities(),
 })
