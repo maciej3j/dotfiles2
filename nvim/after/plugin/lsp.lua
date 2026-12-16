@@ -1,5 +1,3 @@
-require("mason").setup({})
-
 vim.lsp.config("*", {
 	capabilities = require("blink.cmp").get_lsp_capabilities(),
 })
@@ -8,7 +6,25 @@ vim.lsp.config("lua_ls", {
 	settings = { Lua = { telemetry = { enable = false } } },
 })
 
-require("mason-lspconfig").setup({
-	ensure_installed = { "lua_ls", "bashls", "ruff", "ty" },
-	automatic_enable = true,
+vim.filetype.add({
+	filename = {
+		["docker-compose.yml"] = "yaml.docker-compose",
+		["docker-compose.yaml"] = "yaml.docker-compose",
+		["compose.yml"] = "yaml.docker-compose",
+		["compose.yaml"] = "yaml.docker-compose",
+	},
+})
+
+vim.lsp.enable({
+	"lua_ls",
+	"bashls",
+	"ruff",
+	"ty",
+	"docker_language_server",
+	"taplo",
+	"marksman",
+	"yamlls",
+	"html",
+	"cssls",
+	"ts_ls",
 })

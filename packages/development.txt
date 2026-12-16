@@ -10,7 +10,15 @@ rustup
 uv
 ruff
 stylua
-prettier
+prettierd
 python-black
 lazygit
 github-cli
+lua-language-server
+bash-language-server
+ty
+typescript
+typescript-language-server
+yaml-language-server
+taplo-cli
+marksman
